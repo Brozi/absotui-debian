@@ -201,6 +201,7 @@ jobs:
           # Add project-specific commands to build PACKAGE_VERSION natively in
           # the selected distribution container and stage it under DEB_SOURCE_DIR.
           echo "Customize this step to build and stage ${PACKAGE_VERSION} for ${DEB_ARCH} on ${DEB_DISTRO}."
+
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config
