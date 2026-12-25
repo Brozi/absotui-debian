@@ -197,14 +197,15 @@ jobs:
           PACKAGE_VERSION: ${{ needs.resolve-release.outputs.package_version }}
           DEB_ARCH: ${{ matrix.architecture }}
           DEB_DISTRO: ${{ matrix.distro }}
+        shell: bash
         run: |
           # Add project-specific commands to build PACKAGE_VERSION natively in
           # the selected distribution container and stage it under DEB_SOURCE_DIR.
           echo "Customize this step to build and stage ${PACKAGE_VERSION} for ${DEB_ARCH} on ${DEB_DISTRO}."
 
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config
+          apt-get update
+          apt-get install -y build-essential pkg-config
           
           if [ -f "$HOME/.cargo/env" ]; then
             source "$HOME/.cargo/env"
