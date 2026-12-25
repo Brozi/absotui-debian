@@ -28,20 +28,20 @@ permissions:
 
 env:
   # Set this to the public GitHub repository that publishes the upstream releases.
-  UPSTREAM_REPOSITORY: owner/upstream-repo
+  UPSTREAM_REPOSITORY: pdwaldrop/absotui
   # Architectures used by scheduled checks and version-tag pushes.
   DEB_ARCHITECTURES: amd64,arm64
   # Comma-separated Debian/Ubuntu codenames to build for.
   TARGET_DISTRIBUTIONS: bookworm,trixie,noble,resolute
-  DEB_PACKAGE_NAME: my-app
+  DEB_PACKAGE_NAME: absotui
   DEB_SOURCE_DIR: payload
   DEB_REVISION: "1"
-  DEB_MAINTAINER: "Your Name <you@example.com>"
-  DEB_DESCRIPTION: "A short description of my app"
+  DEB_MAINTAINER: "Brozi <barchanowiczjan@gmail.com>"
+  DEB_DESCRIPTION: "A fun, fast, and intuitive TUI client for Audiobookshelf — browse, play, and sync your audiobooks & podcasts, all in your terminal."
   DEB_DESCRIPTION_LONG: |
     A detailed description of my app.
     It can span multiple lines and paragraphs.
-  DEB_HOMEPAGE: "https://example.com"
+  DEB_HOMEPAGE: "https://github.com/Brozi/absotui"
   # Debian Depends (required packages) and Recommends (suggested packages).
   DEB_DEPENDS: ""
   DEB_RECOMMENDS: ""
@@ -201,6 +201,38 @@ jobs:
           # Add project-specific commands to build PACKAGE_VERSION natively in
           # the selected distribution container and stage it under DEB_SOURCE_DIR.
           echo "Customize this step to build and stage ${PACKAGE_VERSION} for ${DEB_ARCH} on ${DEB_DISTRO}."
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config
+          
+          if [ -f "$HOME/.cargo/env" ]; then
+            source "$HOME/.cargo/env"
+          fi
+          
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+              sh -s -- -y --profile minimal
+            source "$HOME/.cargo/env"
+          fi
+          
+          rustup toolchain install stable --profile minimal
+          
+          (
+            cd upstream
+            cargo +stable build --locked --release
+          )
+          
+          rm -rf "$DEB_SOURCE_DIR"
+          install -Dm755 upstream/target/release/absotui \
+            "$DEB_SOURCE_DIR/usr/bin/absotui"
+          install -Dm644 upstream/config.example.toml \
+            "$DEB_SOURCE_DIR/usr/share/absotui/config.example.toml"
+          install -Dm644 upstream/linux/absotui.desktop \
+            "$DEB_SOURCE_DIR/usr/share/applications/absotui.desktop"
+          install -Dm644 upstream/linux/absotui.svg \
+            "$DEB_SOURCE_DIR/usr/share/icons/hicolor/scalable/apps/absotui.svg"
+          
+          test -x "$DEB_SOURCE_DIR/usr/bin/absotui"
 
       - name: Build Debian package
         env:
