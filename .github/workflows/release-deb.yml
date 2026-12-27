@@ -43,7 +43,7 @@ jobs:
       description: "A fun, fast, and intuitive TUI client for Audiobookshelf — browse, play, and sync your audiobooks & podcasts, all in your terminal."
 
       # Optional overrides (leave commented to inherit defaults from Brozi/make-deb)
-      homepage: "https://github.com/Brozi/absotui-debian"
+      # homepage: "https://github.com/Brozi/absotui-debian"
       # description_long: |
       #   Extended package description.
       # depends: "libc6 (>= 2.34)"
