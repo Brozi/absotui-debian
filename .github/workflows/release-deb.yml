@@ -2,8 +2,8 @@ name: Build and publish Debian package
 
 on:
   # Uncomment after filling in the required fields below (stagger times across repos).
-  # schedule:
-  #   - cron: "0 4 * * *"
+  schedule:
+     - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -37,13 +37,13 @@ jobs:
     uses: Brozi/make-deb/.github/workflows/reusable-release-deb.yml@main
     with:
       # Required: replace before running
-      upstream_repository: "<owner>/<repo>"
-      package_name: "CHANGE_ME"
+      upstream_repository: "pdwaldrop/absotui"
+      package_name: "absotui"
       maintainer: "Jan Barchanowicz <barchanowiczjan@gmail.com>"
-      description: "Short one-line Debian package description"
+      description: "A fun, fast, and intuitive TUI client for Audiobookshelf — browse, play, and sync your audiobooks & podcasts, all in your terminal."
 
       # Optional overrides (leave commented to inherit defaults from Brozi/make-deb)
-      # homepage: "https://github.com/<owner>/<repo>"
+      homepage: "https://github.com/Brozi/absotui-debian"
       # description_long: |
       #   Extended package description.
       # depends: "libc6 (>= 2.34)"
