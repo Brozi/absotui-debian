@@ -49,10 +49,10 @@ install -Dm755 "upstream/target/release/${BIN_NAME}" \
 
 # Optional package assets (uncomment and adjust paths per repository):
 install -Dm644 "upstream/config.example.toml" \
-   "${DEB_SOURCE_DIR}/usr/share/${DEB_PACKAGE_NAME}/config.example.toml"
+  "${DEB_SOURCE_DIR}/usr/share/doc/${DEB_PACKAGE_NAME}/examples/config.example.toml"
 install -Dm644 "upstream/linux/${BIN_NAME}.desktop" \
-   "${DEB_SOURCE_DIR}/usr/share/applications/${BIN_NAME}.desktop"
+  "${DEB_SOURCE_DIR}/usr/share/applications/${BIN_NAME}.desktop"
 install -Dm644 "upstream/linux/${BIN_NAME}.svg" \
-   "${DEB_SOURCE_DIR}/usr/share/icons/hicolor/scalable/apps/${BIN_NAME}.svg"
+  "${DEB_SOURCE_DIR}/usr/share/icons/hicolor/scalable/apps/${BIN_NAME}.svg"
 
 test -x "${DEB_SOURCE_DIR}/usr/bin/${BIN_NAME}"
